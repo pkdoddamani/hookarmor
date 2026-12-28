@@ -9,7 +9,7 @@
   
   <!-- OpenGraph / Twitter Cards for Social & Search Snippets -->
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://hookarmour.dev/blog/stripe-webhook-signature-verification-failed.html">
+  <meta property="og:url" content="https://hookarmour.dev/blog/stripe-webhook-signature-verification-failed">
   <meta property="og:title" content="Why Stripe Webhook Replays Fail Signature Verification (And The Re-Signing Fix)">
   <meta property="og:description" content="Why stripe.webhooks.constructEvent throws 'Timestamp outside the tolerance zone' on replays older than 300s, and how to implement cryptographic re-signing to defeat it.">
   <meta property="og:site_name" content="HookArmor Engineering Blog">
@@ -23,6 +23,8 @@
     "@type": "TechArticle",
     "headline": "Why Stripe Webhook Replays Fail Signature Verification (And The Re-Signing Fix)",
     "description": "An architectural teardown of Stripe's 300-second webhook signature tolerance and how cryptographic re-signing preserves security without breaking delayed replays.",
+    "image": "https://hookarmour.dev/og-preview.png",
+    "mainEntityOfPage": "https://hookarmour.dev/blog/stripe-webhook-signature-verification-failed",
     "author": {
       "@type": "Organization",
       "name": "HookArmor"
@@ -32,7 +34,8 @@
       "name": "HookArmor",
       "url": "https://hookarmour.dev"
     },
-    "datePublished": "2026-09-23"
+    "datePublished": "2026-09-23",
+    "dateModified": "2026-09-23"
   }
   </script>
 
@@ -184,7 +187,7 @@
     <div class="nav-links">
       <a href="/blog">Blog</a>
       <a href="/dashboard">Dashboard</a>
-      <a href="https://github.com/pkdoddamani/hookarmor" target="_blank">GitHub</a>
+      <a href="https://github.com/pkdoddamani/hookarmor" target="_blank" rel="noopener">GitHub</a>
     </div>
   </nav>
 
@@ -274,7 +277,7 @@ export async function POST(req) {
     <div class="cta-box">
       <h3>Never Lose a Stripe Webhook Again</h3>
       <p>HookArmor handles ingress verification, fresh outbound re-signing, background retries, and 1-click dead-letter replay in a single lightweight binary.</p>
-      <a href="https://github.com/pkdoddamani/hookarmor" class="cta-btn" target="_blank">View on GitHub (MIT Free)</a>
+      <a href="https://github.com/pkdoddamani/hookarmor" class="cta-btn" target="_blank" rel="noopener">View on GitHub (MIT Free)</a>
     </div>
   </article>
 </body>

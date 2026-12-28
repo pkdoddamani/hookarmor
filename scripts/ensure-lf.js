@@ -9,7 +9,7 @@ function normalizeDirectory(dir) {
     const stat = fs.statSync(fullPath);
     if (stat.isDirectory()) {
       normalizeDirectory(fullPath);
-    } else if (/\.(js|sh|json|md|html)$/.test(entry)) {
+    } else if (/\.(js|sh|json|md|html|xml|txt)$/.test(entry)) {
       const content = fs.readFileSync(fullPath, 'utf8');
       if (content.includes('\r')) {
         fs.writeFileSync(fullPath, content.replace(/\r\n/g, '\n'), 'utf8');

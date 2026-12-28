@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   hookarmor:
     image: ghcr.io/pkdoddamani/hookarmor:latest

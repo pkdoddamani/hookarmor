@@ -981,7 +981,7 @@
       </h1>
 
       <p class="hero-sub">
-        Deploy reboots, serverless cold starts, and DB pool exhaustion silently drop revenue webhooks.
+        Webhook handler bugs, billing bursts saturating DB pools, and strict provider timeouts silently drop revenue events even on zero-downtime infra.
         HookArmor buffers ingress in SQLite WAL under 10ms, absorbs failures for up to ~96 hours, and automatically re-signs stale signatures on replay.
       </p>
 
@@ -1030,7 +1030,7 @@
             <span class="chrome-title">hookarmor-trace &middot; POST /in/stripe-billing</span>
           </div>
           <div class="scenario-tabs">
-            <button type="button" class="scenario-btn active" onclick="setScenario('deploy', this)">502 Deploy Reboot</button>
+            <button type="button" class="scenario-btn active" onclick="setScenario('deploy', this)">500 Handler Bug</button>
             <button type="button" class="scenario-btn" onclick="setScenario('timeout', this)">504 DB Timeout</button>
             <button type="button" class="scenario-btn" onclick="setScenario('resign', this)">300s Replay Trap</button>
           </div>
@@ -1356,7 +1356,7 @@
         <span class="section-kicker">Engineering Notes</span>
         <h2 style="font-size: 1.65rem; font-weight: 800; letter-spacing: -0.025em; color: #ffffff;">Deep dives on webhook mechanics</h2>
       </div>
-      <a href="/blog" class="btn btn-ghost" style="font-size: 0.82rem;">All 4 Articles &rarr;</a>
+      <a href="/blog" class="btn btn-ghost" style="font-size: 0.82rem;">All 9 Articles &rarr;</a>
     </div>
 
     <div class="notes-grid">
@@ -1364,6 +1364,16 @@
         <span class="note-tag">Security &amp; Cryptography</span>
         <h3>Why Stripe Webhook Replays Fail Signature Verification (And The Re-Signing Fix)</h3>
         <p>Why <code>stripe.webhooks.constructEvent()</code> rejects legitimate replays older than 300 seconds and how HookArmor preserves provenance while restoring verification.</p>
+      </a>
+      <a href="/blog/shopify-webhook-5s-timeout-deleted-endpoint" class="note-card">
+        <span class="note-tag">Shopify &amp; Reliability</span>
+        <h3>Shopify 5-Second Webhook Timeout &amp; Auto-Deletion: How to Stop Losing Orders</h3>
+        <p>Why Shopify deletes API-registered subscriptions after 8 failures in 4 hours and how immediate ingress acknowledgements protect order sync.</p>
+      </a>
+      <a href="/blog/clerk-svix-webhook-signature-verification-failed" class="note-card">
+        <span class="note-tag">Clerk &amp; Svix</span>
+        <h3>Fixing Clerk &amp; Svix Webhook Signature Verification Errors (And Replay Timeouts)</h3>
+        <p>Why <code>whsec_</code> secrets require Base64 decoding and how to refresh expired <code>svix-timestamp</code> values safely on replay.</p>
       </a>
       <a href="/blog/sqs-webhook-deduplication-trap" class="note-card">
         <span class="note-tag">Distributed Systems</span>
@@ -1412,14 +1422,14 @@
       deploy: {
         steps: [
           { tag: '01 INGRESS EDGE', badge: '200 OK · 4.2ms', cls: 'badge-ok', title: 'Verified & WAL Fsynced', desc: 'HMAC checked at ingress. SQLite synchronous=FULL persisted before replying 200 OK to Stripe.' },
-          { tag: '02 DOWNSTREAM', badge: '502 BAD GATEWAY', cls: 'badge-err', title: 'Container Rebooting', desc: 'Zero-downtime deploy dropped upstream socket. Payload held safely in DLQ; Sentinel notified.' },
-          { tag: '03 AUTO RE-SIGN', badge: '200 OK · REPLAYED', cls: 'badge-ok', title: 'Recovered in +30s', desc: 'Backoff elapsed, fresh HMAC t=now computed, app processed invoice.paid with zero loss.' }
+          { tag: '02 DOWNSTREAM', badge: '500 HANDLER ERROR', cls: 'badge-err', title: 'Buggy Route Crashed', desc: 'Unhandled exception in billing handler failed delivery. Raw payload quarantined safely in DLQ.' },
+          { tag: '03 AUTO RE-SIGN', badge: '200 OK · REPLAYED', cls: 'badge-ok', title: 'Replayed After Hotfix', desc: 'Hotfix deployed, fresh HMAC t=now computed, app processed invoice.paid with zero lost revenue.' }
         ],
         inHeaders: [
           ['POST', '/in/stripe-billing'],
           ['stripe-signature', 't=1795590000,v1=9f8e7d6c... (stale after 300s)'],
           ['content-type', 'application/json'],
-          ['x-hookarmor-status', 'stored (attempt 1 failed: HTTP 502)']
+          ['x-hookarmor-status', 'stored (attempt 1 failed: HTTP 500)']
         ],
         outHeaders: [
           ['POST', 'https://api.myapp.com/webhooks/stripe'],

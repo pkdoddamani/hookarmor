@@ -9,7 +9,7 @@
   
   <!-- OpenGraph / Twitter Cards for Social & Search Snippets -->
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://hookarmour.dev/blog/sqs-webhook-deduplication-trap.html">
+  <meta property="og:url" content="https://hookarmour.dev/blog/sqs-webhook-deduplication-trap">
   <meta property="og:title" content="The SQS Deduplication Trap: Why Naive Webhook Queues Silently Drop Payment Retries">
   <meta property="og:description" content="Why writing unique constraint markers before webhook processing causes silent event drops on crash, and how to build zero-loss safe idempotency.">
   <meta property="og:site_name" content="HookArmor Engineering Blog">
@@ -23,6 +23,8 @@
     "@type": "TechArticle",
     "headline": "The SQS Deduplication Trap: Why Naive Webhook Queues Silently Drop Payment Retries",
     "description": "An analysis of the database lock race condition where failed workers leave markers behind that fool Stripe into dropping retries.",
+    "image": "https://hookarmour.dev/og-preview.png",
+    "mainEntityOfPage": "https://hookarmour.dev/blog/sqs-webhook-deduplication-trap",
     "author": {
       "@type": "Organization",
       "name": "HookArmor"
@@ -32,7 +34,8 @@
       "name": "HookArmor",
       "url": "https://hookarmour.dev"
     },
-    "datePublished": "2026-09-23"
+    "datePublished": "2026-09-23",
+    "dateModified": "2026-09-23"
   }
   </script>
 
@@ -178,7 +181,7 @@
     <div class="nav-links">
       <a href="/blog">Blog</a>
       <a href="/dashboard">Dashboard</a>
-      <a href="https://github.com/pkdoddamani/hookarmor" target="_blank">GitHub</a>
+      <a href="https://github.com/pkdoddamani/hookarmor" target="_blank" rel="noopener">GitHub</a>
     </div>
   </nav>
 
@@ -246,7 +249,7 @@ async function handleWebhook(event) {
     <div class="cta-box">
       <h3>Bulletproof Webhooks Without The AWS Glue Code</h3>
       <p>HookArmor provides safe status deduplication, concurrency protection, and 1-click dead-letter replay in a single self-hostable binary.</p>
-      <a href="https://github.com/pkdoddamani/hookarmor" class="cta-btn" target="_blank">Star on GitHub</a>
+      <a href="https://github.com/pkdoddamani/hookarmor" class="cta-btn" target="_blank" rel="noopener">Star on GitHub</a>
     </div>
   </article>
 </body>

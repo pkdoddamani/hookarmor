@@ -16,11 +16,11 @@
 
 ## 💥 The Problem HookArmor Solves
 
-Every developer using Stripe, Shopify, GitHub, Clerk, Paddle, or custom webhooks faces catastrophic silent revenue loss when:
-1. **Serverless cold starts & timeouts**: Next.js, Vercel, or AWS Lambda cold starts hit the 10-15s webhook limit.
-2. **Zero-downtime deploy reboots**: Container restarts on Render, Fly.io, or Kubernetes return transient `502 Bad Gateway`.
-3. **Database connection pool exhaustion**: Prisma or Postgres locks during sudden traffic spikes cause unhandled `500 Internal Server Error`.
-4. **Stripe's painful retry schedule**: When Stripe receives a failure, it backs off exponentially (1 hour, then several hours, then days). Meanwhile, your paying customer logs in, sees "Free Plan", assumes a scam, and disputes the charge or issues a refund.
+Every developer using Stripe, Shopify, GitHub, Clerk, Razorpay, or custom webhooks risks silent event loss even with zero-downtime infrastructure when:
+1. **Webhook handler bugs slip into production**: An uncaught exception, null field, or broken migration returns HTTP `500` until you deploy a hotfix. Replaying queued Stripe/Svix events >5 minutes later then fails signature timestamp checks unless re-signed.
+2. **Strict provider timeouts & zero auto-retries**: Shopify aborts at **5s** and deletes API subscriptions after 8 failures in 4 hours; GitHub cuts off at **10s** with **zero automated retries**.
+3. **Database connection pool exhaustion**: Renewal spikes or flash sales saturate Prisma/Postgres pools during concurrent bursts.
+4. **Stripe's painful retry backoff**: When Stripe sees failures, it backs off over hours while your paying customer logs in, sees the Free plan, assumes checkout failed, and requests a refund.
 
 ---
 
