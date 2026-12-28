@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Tests: Passing](https://img.shields.io/badge/Tests-119%20Passing-brightgreen.svg)](https://github.com/pkdoddamani/hookarmor/actions)
-[![Release: v1.4.6](https://img.shields.io/badge/Release-v1.4.6-blueviolet.svg)](https://github.com/pkdoddamani/hookarmor/releases/tag/v1.4.6)
+[![Release: v1.4.7](https://img.shields.io/badge/Release-v1.4.7-blueviolet.svg)](https://github.com/pkdoddamani/hookarmor/releases/tag/v1.4.7)
 [![npm version](https://img.shields.io/npm/v/hookarmor.svg?color=cb3837)](https://www.npmjs.com/package/hookarmor)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-hookarmour.dev-10b981.svg)](https://hookarmour.dev/dashboard)
 
@@ -379,7 +379,7 @@ When `HOOKARMOR_API_KEY` is present:
 | `HOOKARMOR_RETRY_BATCH_SIZE` | `200` | Events the retry worker claims per batch (up to 5 batches every 5 seconds) |
 | `HOOKARMOR_ENABLE_WAITLIST` | on only where the landing page is served | Public `POST /api/waitlist` signup used by the marketing landing page |
 
-## 🚀 What's New in v1.4.2 – v1.4.6
+## 🚀 What's New in v1.4.2 – v1.4.7
 
 1. **96-Hour / 10-Attempt Retry Window**: New endpoints default to `10` delivery attempts (`30s` ➔ `48h`), outlasting Stripe's 3-day retry schedule. Existing databases on the legacy 5-attempt default are automatically upgraded once at startup (explicit custom values are preserved).
 2. **Strict Compliance Mode (`HOOKARMOR_REQUIRE_SECRETS=true`)**: Enforces mandatory cryptographic webhook signing secrets on both endpoint creation and ingress.
@@ -389,6 +389,7 @@ When `HOOKARMOR_API_KEY` is present:
 6. **Hardened IPv6 & Tunnel SSRF Defense**: Blocks deprecated IPv4-compatible `::/96`, local NAT64 `64:ff9b:1::/48`, and 6to4 `2002::/16` addresses in addition to `::ffff:0:0/96`, `64:ff9b::/96`, and cloud IMDS (`169.254.169.254`, `fd00:ec2::254`).
 7. **5,000-ID Bulk Replays & Validated Hot Backups**: `POST /api/events/replay-all` supports full 5,000-ID batches (`512kb` cap), and `hookarmor backup` defaults to the server's DB path, fails on missing databases, and prints backed-up event counts.
 8. **Zero External Font Dependencies & `no-store` API Caching**: Removes external font requests blocked by strict `default-src 'self'` CSP across all pages, and marks API/metrics responses `Cache-Control: no-store`.
+9. **Security & Maintenance Hardening (v1.4.7)**: Updates `ws` (`^8.23.4`) and `semver` (`7.8.6`) to resolve upstream DoS/ReDoS advisories (`0` `npm audit` vulnerabilities), fixes Docker Compose v2 & Railway startup syntax, expands engineering blog guides (Shopify 5s timeout, Next.js serverless, Clerk/Svix, GitHub, Express raw-body), and aligns blog canonical/OpenGraph metadata.
 
 ## 📦 Upgrade Notes (v1.4.0)
 
