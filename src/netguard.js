@@ -69,7 +69,7 @@ function classifyIp(ip) {
   if ((g[0] & 0xfe00) === 0xfc00) return 'private'; // fc00::/7 unique local
   if ((g[0] & 0xffc0) === 0xfe80) return 'private'; // fe80::/10 link-local
   if ((g[0] & 0xff00) === 0xff00) return 'private'; // multicast
-    return 'public';
+  return 'public';
 }
 
 function isBlockedIp(ip, strict) {
