@@ -59,11 +59,17 @@ function classifyIp(ip) {
   if (g[0] === 0x64 && g[1] === 0xff9b && g[2] === 1) return 'private';
   if (g[0] === 0x64 && g[1] === 0xff9b && g.slice(2, 6).every((x) => x === 0)) return classifyIPv4(v4);
   if (g[0] === 0x2002) return classifyIPv4([g[1] >> 8, g[1] & 0xff, g[2] >> 8, g[2] & 0xff]);
+  // Cloud metadata IPv6 endpoints: AWS IMDS (fd00:ec2::254) and GCP (fd20:ce::254).
+  // Both sit inside fc00::/7, so this must precede the unique-local check below;
+  // otherwise they classify as merely 'private' and are allowed when strict mode is off.
+  if (
+    ((g[0] === 0xfd00 && g[1] === 0x0ec2) || (g[0] === 0xfd20 && g[1] === 0x00ce)) &&
+    g.slice(2, 7).every((x) => x === 0) && g[7] === 0x254
+  ) return 'metadata';
   if ((g[0] & 0xfe00) === 0xfc00) return 'private'; // fc00::/7 unique local
   if ((g[0] & 0xffc0) === 0xfe80) return 'private'; // fe80::/10 link-local
   if ((g[0] & 0xff00) === 0xff00) return 'private'; // multicast
-  if (g[0] === 0xfd00 && g[1] === 0x0ec2 && g.slice(2, 7).every((x) => x === 0) && g[7] === 0x254) return 'metadata'; // AWS IMDS IPv6
-  return 'public';
+    return 'public';
 }
 
 function isBlockedIp(ip, strict) {
@@ -87,7 +93,7 @@ function checkUrl(urlString, strict = false) {
   if (net.isIP(host)) {
     return isBlockedIp(host, strict) ? { ok: false, reason: `Address ${host} is not allowed` } : { ok: true };
   }
-  if (host === 'metadata.google.internal' || host === 'metadata') {
+  if (host === 'metadata.google.internal' || host === 'metadata.goog' || host === 'metadata') {
     return { ok: false, reason: `Host ${host} is not allowed` };
   }
   if (strict && (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.internal') || host.endsWith('.local'))) {
