@@ -2695,6 +2695,22 @@ test('D3: netguard blocks deprecated IPv4-compatible, local NAT64, and 6to4 SSRF
   assert.strictEqual(checkUrl('http://[2002:7f00:1::1]/admin', true).ok, false);
 });
 
+test('IPv6 cloud metadata addresses are blocked even when strict SSRF mode is off', async () => {
+  const { classifyIp, checkUrl, isBlockedIp } = require('../src/netguard');
+  // AWS IMDS and GCP metadata IPv6 endpoints live inside fc00::/7 (unique local),
+  // so they must not fall through to the 'private' classification that
+  // non-strict mode deliberately allows for same-network delivery targets.
+  for (const ip of ['fd00:ec2::254', 'fd20:ce::254']) {
+    assert.strictEqual(classifyIp(ip), 'metadata', `${ip} must classify as metadata`);
+    assert.strictEqual(isBlockedIp(ip, false), true, `${ip} must be blocked without strict mode`);
+    assert.strictEqual(checkUrl(`http://[${ip}]/latest/meta-data/`, false).ok, false);
+  }
+  assert.strictEqual(checkUrl('http://metadata.goog/computeMetadata/v1/', false).ok, false);
+  // Ordinary unique-local targets stay allowed in non-strict mode.
+  assert.strictEqual(classifyIp('fd00::1'), 'private');
+  assert.strictEqual(checkUrl('http://[fd00::1]/hook', false).ok, true);
+});
+
 test('D4: Stripe and Svix signature verification reject non-digit timestamps', async () => {
   const Dispatcher = require('../src/dispatcher');
   const body = JSON.stringify({ id: 'evt_d4' });
